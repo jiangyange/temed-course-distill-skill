@@ -39,7 +39,7 @@
 
 ## 结构分歧记录（按发单 §七）
 
-1. **标准包 name 与目录名**：标准方法要求 SKILL.md 在顶层且 name 与目录名一致（`course-distillation`）。发单目录树把 SKILL.md 放在 `skill/` 子目录、外层是作品集仓库。处理：在临时目录用包内 `render` + `validate` 生成并校验标准包（ok=true），再把校验通过的 SKILL.md 落到作品集 `skill/` 位置供 `npx skills add` 使用；frontmatter name 仍为 `course-distillation`。此处与发单目录命名不同，已记录。
+1. **标准包 name 与目录名**：标准方法要求 SKILL.md 所在目录名与 frontmatter name 一致（`course-distillation`）。初稿按发单把 SKILL.md 放在 `skill/` 子目录，导致 `validate` 报错、标准安装工具拦截，只能用临时副本绕过。1.0.4 已把目录改名为 `course-distillation/`，`validate` 直接返回 `ok=true, issues=[]`，标准安装不再需要绕行；此分歧已消除。
 2. **references 内容**：发单 §三 列的是"详细规则按需加载"，但用户本轮确认"全文内嵌 SKILL.md、references 放技术层"。处理：内核全文内嵌 SKILL.md，references 写解析层契约与速查索引，权威规则指回内核段落名，避免同一硬规则两处维护。
 3. **脚本实测**：初稿交稿环境缺 3 个 Python 依赖，标记未执行；2026-12-07 装上依赖后已用真实生成课件重跑解析层，并抓修一处红字识别 bug，结果见 E6。
 
