@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.4 — 2026-12-07
+
+质量收口：修掉审查中发现的四个问题，使仓库结构与技能正式名一致、标准安装不再被拦截。
+
+- 结构：技能目录 `skill/` 改名为 `course-distillation/`，与 frontmatter `name` 一致；`validate` 从报错变为 `ok=true, issues=[]`，标准安装工具可直接安装，不再需要临时副本绕过。README / CHANGELOG / SELFTEST 中的路径引用同步。
+- 解析：PPTX 解析器补传 `is_heading`，标题占位符与「第/Chapter」开头现在判为内核第二档「标题层级」，与 PDF 解析器对齐；四类重点标记回归全过。
+- 口径：SKILL.md 的 `description` 去掉 `span/run 级颜色与粗体识别` 等实现细节，改为「自动识别课件里的重点」，与 README 面向医学生的口径一致；补上「医学生期末」。
+- 版本：frontmatter `version` 与 CHANGELOG 对齐到 1.0.4。
+- 内核未动，仍与 L1 v2.1.12 逐字一致。
+
 ## 1.0.3 — 2026-12-07
 
 面向用户的文档补齐"长课件一次读不完"的处理路径（能力在 1.0.1 已实现，此前只在工具区与 EVIDENCE，用户看不到）。
@@ -25,7 +35,7 @@
 
 - 修复：`parser/rules.py` 的 `is_emphasis_color` 曾以"频次 <5%"判强调色，导致高频标红的纯红条目被误判为"无标记"（"纯红=true 但重点等级=无标记"自相矛盾）。改为已知红系强调色直通，频次只筛未知色；7 例回归全过。
 - 新增：`parser/split_batches.py`——大体量课件的**输入侧分批**。内核原有的分批是输出侧（读完后再分几批吐出背诵稿），模型若在读完前被截断则覆盖不到；本工具按 ≤3000 字/≤25 条把解析材料切成多批，逐批喂内核，各批共用编号池与游标。实测 120 页/840 条 → 34 批。
-- 更新：`skill/SKILL.md` 工具区新增「大体量课件的输入侧分批」前置指引（不改内核一字）；`parser/README.md`、`EVIDENCE.md`（E6/E7）、`SELFTEST.md` 同步真实实测结果。
+- 更新：`course-distillation/SKILL.md` 工具区新增「大体量课件的输入侧分批」前置指引（不改内核一字）；`parser/README.md`、`EVIDENCE.md`（E6/E7）、`SELFTEST.md` 同步真实实测结果。
 - 实测环境：pymupdf 2.2 / python-pptx 1.0.2 / pillow 13.0.0；真实 PPTX/PDF 解析、扫描件检测、分批边界回归均通过。
 
 ## 1.0.0 — 2026-12-07
