@@ -21,7 +21,7 @@
 
 **一句话判断**：工具能装"技能 / Agent Skills"，就装 Skill 包；装不了，就复制提示词。**两条路用的是同一套内核**，效果一样，区别只是要不要每次重新粘贴。
 
-**关于豆包**：你一开始就是在豆包里试的——那条路走的是"复制提示词"，不是"安装 Skill"。豆包普通对话没有技能目录，不能直接装；把 `prompt/课件蒸馏-通用提示词.md` 里「复制开始」到「复制结束」之间的文字贴进对话，第二条消息上传课件，就能用。想省事就在豆包里建一个专属智能体，把 `skill/SKILL.md` 全文放进人设/知识库，之后回到这个对话继续复习。
+**关于豆包**：你一开始就是在豆包里试的——那条路走的是"复制提示词"，不是"安装 Skill"。豆包普通对话没有技能目录，不能直接装；把 `prompt/课件蒸馏-通用提示词.md` 里「复制开始」到「复制结束」之间的文字贴进对话，第二条消息上传课件，就能用。想省事就在豆包里建一个专属智能体，把 `course-distillation/SKILL.md` 全文放进人设/知识库，之后回到这个对话继续复习。
 
 ## 一句话安装提示词
 
@@ -66,8 +66,8 @@ npx skills add https://github.com/jiangyange/temed-course-distill-skill
 仓库页面点绿色 **Code → Download ZIP**，解压后你会拿到：
 
 - 提示词：`prompt/课件蒸馏-通用提示词.md`（任何窗口都能用）
-- 技能包：`skill/` 整个文件夹（内含 `SKILL.md` 和 `references/`）
-- 把 `skill/` 复制到助手的技能目录（WorkBuddy 是 `~/.workbuddy/skills/`，Claude Code 是 `~/.claude/skills/`）；或者把 `SKILL.md` 全文贴进聊天窗口当提示词用
+- 技能包：`course-distillation/` 整个文件夹（内含 `SKILL.md` 和 `references/`）
+- 把 `course-distillation/` 复制到助手的技能目录（WorkBuddy 是 `~/.workbuddy/skills/`，Claude Code 是 `~/.claude/skills/`）；或者把 `SKILL.md` 全文贴进聊天窗口当提示词用
 
 解析层依赖见 `parser/README.md`；未安装依赖不影响主流程——窗口自身能读样式时直接把文件交给内核。
 
@@ -140,7 +140,7 @@ npx skills add https://github.com/jiangyange/temed-course-distill-skill
 
 **这一步解决什么问题**：一页课件几十条术语，肉眼挑哪些先背又累又漏。重点等级结构化落进字段，背诵稿和自测题都能按优先级筛——先背老师强调的，再背小标题级的。
 
-（识别原理与实测数据见 `EVIDENCE.md` 和 `skill/references/01`；对复习使用没有影响。）
+（识别原理与实测数据见 `EVIDENCE.md` 和 `course-distillation/references/01`；对复习使用没有影响。）
 
 ### M1 合稿作答：先说后对照
 
@@ -337,15 +337,15 @@ flowchart TD
 
 ```text
 .
-├─ prompt/      L1 提示词原文（零安装直接用这个）
-├─ skill/       SKILL.md 标准包，内嵌内核全文 + references 技术层
-├─ parser/      PDF / PPTX 样式解析与扫描件降级脚本
-├─ examples/    自重写示例，不含笔记或题库原文
-├─ README.md    本文件
-├─ USER_GUIDE.md   安装与触发的详细说明
-├─ EVIDENCE.md  真实输出证据与来源
-├─ SELFTEST.md  自测记录，含未执行项
-└─ CHANGELOG.md 版本变更
+├─ prompt/              L1 提示词原文（零安装直接用这个）
+├─ course-distillation/ SKILL.md 标准包，内嵌内核全文 + references 技术层
+├─ parser/              PDF / PPTX 样式解析与扫描件降级脚本
+├─ examples/            自重写示例，不含笔记或题库原文
+├─ README.md            本文件
+├─ USER_GUIDE.md        安装与触发的详细说明
+├─ EVIDENCE.md          真实输出证据与来源
+├─ SELFTEST.md          自测记录，含未执行项
+└─ CHANGELOG.md         版本变更
 ```
 
 ## 开发与路线图
