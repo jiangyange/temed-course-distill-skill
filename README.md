@@ -61,6 +61,16 @@ npx skills add https://github.com/jiangyange/temed-course-distill-skill
 
 装完以后说"把这份课件做成复习包"并上传课件即可触发；技能名是 `course-distillation`。本机需有 Node.js / npx。
 
+### 路线二补充：跨平台上传包（Claude / ChatGPT 等网页版）
+
+有些平台的技能上传会严格检查技能文件的开头字段，仓库里的标准包带着 WorkBuddy 专用字段可能传不上去。这种情况用 `dist/temed-course-distill-universal.zip`：
+
+- Claude 网页版：设置 → 技能（Skills）→ 添加 / 上传 → 选这个 ZIP；需要 Pro / Max 及以上并开启代码执行。
+- ChatGPT：侧边栏插件 → 技能 → 创建 → 从电脑上传 → 选这个 ZIP；目前主要面向 Business / Enterprise / 教育等团队套餐，个人号若看不到入口就用路线一的提示词。
+- Claude Code / Cursor / Codex：用路线二或路线三，不必用这个包。
+
+这个包和仓库里的技能内容完全一样，只是去掉了平台专用字段，并把 `references/` 一起打好；**不含**解析脚本，用它时让窗口直接读课件即可。各平台之间不会自动同步，哪边改了要在哪边重新上传。
+
 ### 路线三：下载下来自己放
 
 仓库页面点绿色 **Code → Download ZIP**，解压后你会拿到：

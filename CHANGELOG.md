@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.5 — 2026-12-07
+
+触发描述收口与跨平台分发包：让模型更准地判断"何时该用 / 何时不该用"，并给出可直接上传其他平台的干净 ZIP。
+
+- 触发：SKILL.md 的 `description` 补入学生真实口语（"期末了帮我划重点""生化课件怎么背""按考点给我出几道题自测"）、前置条件（必须先上传自己的 PPT/PDF/课件照片，无材料不凭空编）与 near-miss 排除（论文总结、文献综述、思维导图、老师出卷、通用知识问答不适用）。
+- 分发：新增 `dist/temed-course-distill-universal.zip`，顶层为 `course-distillation/`，`SKILL.md` 只保留开放标准字段（去掉 `version` 与 `agent_created`），供 Claude.ai / ChatGPT 等严格校验 frontmatter 的平台直接上传；附 `references/` 四个按需加载文件。
+- 文档：README 新增「跨平台上传包」一节；USER_GUIDE 说明各平台入口与字段差异。
+- 内核未动，仍与 L1 v2.1.12 逐字一致；本地 WorkBuddy 安装版保留 `version`/`agent_created`。
+
 ## 1.0.4 — 2026-12-07
 
 质量收口：修掉审查中发现的四个问题，使仓库结构与技能正式名一致、标准安装不再被拦截。
