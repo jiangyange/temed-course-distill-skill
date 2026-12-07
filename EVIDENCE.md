@@ -43,7 +43,7 @@ preflight:  ok=true, static_scan_status=pass, high=0, medium=3
 ```
 validate: ok=true, issues=[]
 render digest: 82a72530d1427b4e983634c3d3f2604a794b9a52878548f81b7adc2a9cc11b38
-SKILL.md: 265 行（≤500 限制），name/description/version/agent_created 合规
+SKILL.md: 275 行（≤500 限制），name/description/version/agent_created 合规；1.0.4 起目录名与 name 一致，validate 返回 ok=true / issues=[]
 ```
 
 ## E5 — 解析层样式识别（来源：2026-12-04 用户实测记录，非本轮重跑）
