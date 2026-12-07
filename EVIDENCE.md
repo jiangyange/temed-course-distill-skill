@@ -116,3 +116,14 @@ batch-34: 15 条 / 784 字  / 课件 p.118–p.120
 **内核语言映射（工具区，内核未动）**：在内核之前新增英文适配段，七类题源判据逐条对应英文写法——`Which of the following…`→单选、`Select all that apply`→多选、`Define:`/`Term: definition`→名词解释、`Describe/Compare`→简答、`True or False`→判断改错、`Case Study`→案例、`HIGH YIELD`/`IMPORTANT`→重难点与重点等级第一档、`Page 5`/`Slide 5`→页码、英文注入话术同样拦截；英文课件下 M4「先给标准中文名」改为「先给课件原文英文术语名，不翻译」，避免违反【超范围固定话术】。静态核验：七类编号与内核锚点一一对应、适配段位于 `## 内核正文` 之前、内核 L1 第 20–253 行 37738 字符仍 EXACT MATCH。
 
 **边界**：真实模型对英文课件走完整 M0→M5 的多轮对话未执行；模型是否稳定按映射读判据仍需用户实测。见 SELFTEST 相应条目。
+
+## E10 — Word 复习稿导出（1.0.7，本轮真实执行）
+
+**静态预检**：`skill_ops.py preflight course-distillation` → ok=true, static_scan_status=pass, scan_complete=true；扫描 1 个脚本 `scripts/export_docx.py`，仅 1 处中危（文件写入 `out.parent.mkdir`），无网络、无子进程、无凭据、无动态执行。`validate` → ok=true, issues=[]。
+
+**真实导出（非模拟）**：
+- 用 `examples/第1章蛋白质-演示稿.md` 导出 → 3839 bytes、正文 XML 4183 chars、7 个 OOXML 成员、`testzip()` 通过；解析 `word/document.xml` 后关键词 `蛋白质平均含氮量` / `16%` / `凯氏定氮` / `S01` / `名01` / `合规句` / `医学生复习方法分享` 全部命中。
+- 用内核格式样例（全角竖线锚点清单行、冲突清单行、加粗背诵条目标题、英文例题）导出 → 3654 bytes；解析后【锚点清单】=1 张表格 2 行 14 格（S01/S02 各 7 列，含 🟢原文、老师视觉标记、题源、未闭环），【冲突清单】=1 张表格 1 行 6 格（X1…）；英文 `Primary structure` / `isoelectric point` 命中；加粗标题 `S01｜蛋白质平均含氮量 16%` 保持为**段落加粗**（非表格）。
+- **修复记录**：首轮测试发现 `**S01｜…｜课件 p.1**` 这类加粗标题被误判为全角竖线表格行；已在 `md_to_body` 加两道守卫（加粗包裹行不判表格；分隔符 <2 不判表格）后重测，锚点/冲突仍为表格、加粗标题回归为段落，演示稿回归通过。
+
+**边界**：本轮验证的是导出器本体与 OOXML 结构；**未验证**真实模型在 M0 末尾是否严格按工具区指引调用脚本、生成 md 时是否一字不改搬运原文——需在 WorkBuddy 新会话中用真实课件实测。
