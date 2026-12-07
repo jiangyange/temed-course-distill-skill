@@ -44,25 +44,32 @@ def analyze(path: str) -> dict:
                     spans.append({
                         "text": text, "color": color, "font": font,
                         "size": size, "bbox": sp.get("bbox"),
+                        "flags": sp.get("flags", 0),
                         "page": pno,
                     })
     total = len(spans)
     freq = Counter(s["color"] for s in spans)
+    dominant = rules.dominant_color(freq, total)
     base_size = sorted(s["size"] for s in spans)[total // 2] if total else 0
     out = []
     for s in spans:
-        emph = rules.is_emphasis_color(s["color"], freq[s["color"]], total)
-        bold = rules.is_bold(s["font"])
+        emph = rules.is_emphasis_color(s["color"], freq[s["color"]], total, dominant)
+        bold = rules.is_bold(s["font"], s.get("flags", 0))
         sym = rules.is_symbol(s["text"])
         large = s["size"] > base_size * 1.25 if base_size else False
+        heading = s["text"].strip().startswith(("第", "Chapter"))
         level = rules.fold_level(emphasis_color=emph, bold=bold,
                                  has_symbol=sym, large_font=large,
-                                 is_heading=s["text"].strip().startswith(("第", "Chapter")))
+                                 underline=False, highlight=False,
+                                 is_heading=heading)
         out.append({
             "原文": s["text"],
             "重点等级": level,
             "页码": f"课件 p.{s['page']}",
-            "双重强调": rules.double_emphasis(emph, bold),
+            "重点信号": rules.emphasis_signals(
+                emphasis_color=emph, bold=bold, has_symbol=sym,
+                large_font=large, is_heading=heading),
+            "多重强调": rules.double_emphasis(emph, bold),
             "纯红": rules.color_is_red(s["color"]),
             "颜色": f"#{s['color']:06X}",
         })
