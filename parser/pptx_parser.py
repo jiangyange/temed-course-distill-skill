@@ -46,10 +46,17 @@ def analyze(path: str) -> dict:
                     bold = rules.is_bold(run.font.name or "",
                                          16 if run.font.bold else 0)
                     size_pt = run.font.size.pt if run.font.size else 0
+                    # 标题档：PPT 标题占位符，或与 PDF 解析器一致的「第/Chapter」开头
+                    try:
+                        is_title = slide.shapes.title is shape
+                    except (AttributeError, ValueError):
+                        is_title = False
+                    heading = is_title or t.strip().startswith(("第", "Chapter"))
                     cells.append({
                         "text": t, "color": run_color(run), "bold": bold,
                         "underline": bool(run.font.underline),
                         "size": size_pt, "page": sno,
+                        "heading": heading,
                     })
     total = len(cells)
     freq = Counter(c["color"] for c in cells)
@@ -63,13 +70,14 @@ def analyze(path: str) -> dict:
         sym = rules.is_symbol(c["text"])
         level = rules.fold_level(emphasis_color=emph, bold=c["bold"],
                                  has_symbol=sym, underline=c["underline"],
-                                 large_font=large)
+                                 large_font=large, is_heading=c["heading"])
         out.append({
             "原文": c["text"], "重点等级": level,
             "页码": f"课件 p.{c['page']}",
             "重点信号": rules.emphasis_signals(
                 emphasis_color=emph, bold=c["bold"], has_symbol=sym,
-                underline=c["underline"], large_font=large),
+                underline=c["underline"], large_font=large,
+                is_heading=c["heading"]),
             "多重强调": rules.double_emphasis(emph, c["bold"], c["underline"]),
             "纯红": rules.color_is_red(c["color"]),
             "颜色": f"#{c['color']:06X}",
