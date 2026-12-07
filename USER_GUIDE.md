@@ -2,8 +2,8 @@
 
 ## 三分钟上手
 
-1. **零安装路线（L1 提示词）**：打开 `prompt/课件蒸馏-通用提示词.md`，复制「复制开始」到「复制结束」之间的文字，粘贴到任意聊天窗口作为第一条消息；第二条消息上传整个 PPT / PDF（首选）或贴截图、贴文字。
-2. **进阶路线（本 Skill）**：用 `npx skills add <仓库地址>` 安装后，说"把这份课件做成复习包"并上传课件即可触发。
+1. **零安装路线（L1 提示词，任何大模型都能用）**：打开 `prompt/课件蒸馏-通用提示词.md`，复制「复制开始」到「复制结束」之间的文字，粘贴到任意聊天窗口作为第一条消息；第二条消息上传整个 PPT / PDF（首选）或贴截图、贴文字。豆包 / DeepSeek / 腾讯元宝 / Kimi / 通义千问 / ChatGPT / Claude / WorkBuddy 都适用。
+2. **进阶路线（本 Skill，仅支持 Skills 的助手）**：用 `npx skills add https://github.com/jiangyange/temed-course-distill-skill` 安装（WorkBuddy / Claude Code / OpenAI Codex / Cursor 等），技能名为 `course-distillation`；说"把这份课件做成复习包"并上传课件即可触发。豆包等聊天 App 装不了 Skill 包，请走路线 1。
 3. 之后按它的问题一步步答，一次一步；答完再开稿核对，顺序不能反。
 
 ## 支持格式对照
