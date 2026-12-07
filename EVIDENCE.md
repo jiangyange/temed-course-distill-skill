@@ -42,8 +42,9 @@ preflight:  ok=true, static_scan_status=pass, high=0, medium=3
 
 ```
 validate: ok=true, issues=[]
-render digest: 82a72530d1427b4e983634c3d3f2604a794b9a52878548f81b7adc2a9cc11b38
-SKILL.md: 275 行（≤500 限制），name/description/version/agent_created 合规；1.0.4 起目录名与 name 一致，validate 返回 ok=true / issues=[]
+SKILL.md digest: 742e3c477280d0ed4770433714e5654328c04484ca5d8756278818a8a3d54e3e
+SKILL.md: 291 行（≤500 限制），name/description/version/agent_created 合规；1.0.4 起目录名与 name 一致，validate 返回 ok=true / issues=[]
+注：行数与摘要随版本变化，1.0.6 为上述值；历史版本以各次提交记录为准。
 ```
 
 ## E5 — 解析层样式识别（来源：2026-12-04 用户实测记录，非本轮重跑）
@@ -102,3 +103,16 @@ batch-34: 15 条 / 784 字  / 课件 p.118–p.120
 ## E6 — 触发与模型行为（未执行）
 
 正例／near-miss 触发测试、连跑 3 次一致性、超范围 10 问拒答、M2/M3 不代写——均需真实模型对话，本轮未执行。见 `SELFTEST.md` 的明确标注。
+
+## E9 — 英文课件适配（1.0.6，本轮真实执行）
+
+**解析层语言无关性**：生成真实英文 PPTX（7 页，含 `Chapter 3: Protein Structure` 标题、红+粗英文句子、`★` 标记英文句、英文单选/名词解释/判断/案例题、加粗 `HIGH YIELD`），跑 `pptx_parser.py` 输出 9 条材料：
+- `Chapter 3:…` → 标题层级，信号 []；
+- 红+粗句子 → 老师视觉标记，信号 ['异色','加粗']；
+- `★ …` → 老师视觉标记，信号 ['异色','符号']；
+- `HIGH YIELD: …`（加粗）→ 老师视觉标记，信号 ['加粗']。
+结论：颜色/加粗/符号/标题四类识别对英文课件同样成立，解析层无需改动。
+
+**内核语言映射（工具区，内核未动）**：在内核之前新增英文适配段，七类题源判据逐条对应英文写法——`Which of the following…`→单选、`Select all that apply`→多选、`Define:`/`Term: definition`→名词解释、`Describe/Compare`→简答、`True or False`→判断改错、`Case Study`→案例、`HIGH YIELD`/`IMPORTANT`→重难点与重点等级第一档、`Page 5`/`Slide 5`→页码、英文注入话术同样拦截；英文课件下 M4「先给标准中文名」改为「先给课件原文英文术语名，不翻译」，避免违反【超范围固定话术】。静态核验：七类编号与内核锚点一一对应、适配段位于 `## 内核正文` 之前、内核 L1 第 20–253 行 37738 字符仍 EXACT MATCH。
+
+**边界**：真实模型对英文课件走完整 M0→M5 的多轮对话未执行；模型是否稳定按映射读判据仍需用户实测。见 SELFTEST 相应条目。
