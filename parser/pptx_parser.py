@@ -43,28 +43,36 @@ def analyze(path: str) -> dict:
                     t = run.text or ""
                     if not t.strip():
                         continue
-                    bold = bool(run.font.bold)
+                    bold = rules.is_bold(run.font.name or "",
+                                         16 if run.font.bold else 0)
                     size_pt = run.font.size.pt if run.font.size else 0
                     cells.append({
                         "text": t, "color": run_color(run), "bold": bold,
+                        "underline": bool(run.font.underline),
                         "size": size_pt, "page": sno,
                     })
     total = len(cells)
     freq = Counter(c["color"] for c in cells)
+    dominant = rules.dominant_color(freq, total)
     sizes = sorted(c["size"] for c in cells if c["size"])
     base = sizes[len(sizes) // 2] if sizes else 0
     out = []
     for c in cells:
-        emph = rules.is_emphasis_color(c["color"], freq[c["color"]], total)
+        emph = rules.is_emphasis_color(c["color"], freq[c["color"]], total, dominant)
         large = c["size"] > base * 1.25 if base else False
+        sym = rules.is_symbol(c["text"])
         level = rules.fold_level(emphasis_color=emph, bold=c["bold"],
-                                 has_symbol=rules.is_symbol(c["text"]),
+                                 has_symbol=sym, underline=c["underline"],
                                  large_font=large)
         out.append({
             "原文": c["text"], "重点等级": level,
             "页码": f"课件 p.{c['page']}",
-            "双重强调": rules.double_emphasis(emph, c["bold"]),
+            "重点信号": rules.emphasis_signals(
+                emphasis_color=emph, bold=c["bold"], has_symbol=sym,
+                underline=c["underline"], large_font=large),
+            "多重强调": rules.double_emphasis(emph, c["bold"], c["underline"]),
             "纯红": rules.color_is_red(c["color"]),
+            "颜色": f"#{c['color']:06X}",
         })
     return {"file": Path(path).name, "run_count": total, "material": out}
 
